@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ actor.name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: white;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #333;
+            text-decoration: none;
+            padding: 6px 12px;
+            background: #eee;
+            border: 1px solid #ddd;
+        }
+        
+        .actor-header {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        
+        .actor-photo {
+            width: 200px;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .no-photo {
+            width: 200px;
+            height: 250px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+        }
+        
+        h1 {
+            margin: 0 0 15px 0;
+            color: #333;
+        }
+        
+        .info-item {
+            margin-bottom: 8px;
+            color: #666;
+        }
+        
+        .biography {
+            line-height: 1.5;
+            color: #444;
+            margin-top: 15px;
+        }
+        
+        .section {
+            margin-top: 30px;
+        }
+        
+        .section-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+        }
+        
+        .movie-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .movie-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .movie-year {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .no-data {
+            color: #777;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="javascript:history.back()" class="back-link">← Назад</a>
+        
+        <div class="actor-header">
+            <div>
+                {% if actor.photo_url %}
+                    <img src="{{ actor.photo_url }}" alt="{{ actor.name }}" class="actor-photo">
+                {% else %}
+                    <div class="no-photo">Фото отсутствует</div>
+                {% endif %}
+            </div>
+            
+            <div>
+                <h1>{{ actor.name }}</h1>
+                
+                {% if actor.birth_date %}
+                <div class="info-item">Дата рождения: {{ actor.birth_date|date:"d.m.Y" }}</div>
+                {% endif %}
+                
+                {% if actor.birth_place %}
+                <div class="info-item">Место рождения: {{ actor.birth_place }}</div>
+                {% endif %}
+                
+                {% if actor.biography %}
+                <div class="biography">{{ actor.biography }}</div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Фильмы</div>
+            
+            {% if movies %}
+            <div class="movies-grid">
+                {% for movie in movies %}
+                <a href="{% url 'movie_detail' movie.id %}" class="movie-card">
+                    <div class="movie-title">{{ movie.title }}</div>
+                    <div class="movie-year">{{ movie.year }} год</div>
+                    {% if movie.rating %}
+                    <div style="color: orange; margin-top: 5px;">★ {{ movie.rating }}</div>
+                    {% endif %}
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-data">Нет фильмов</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

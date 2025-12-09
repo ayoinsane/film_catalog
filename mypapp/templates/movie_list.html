@@ -12,14 +12,46 @@
         h1 {
             text-align: center;
             color: #333;
+            margin-bottom: 30px;
         }
         
+        /* Фильтр по жанрам */
+        .genre-filter {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+        }
+        
+        .genres-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .genre-link {
+            padding: 6px 12px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .genre-link.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
+        /* Список фильмов */
         .movies-container {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 15px;
             max-width: 1200px;
-            margin: 30px auto 0;
+            margin: 0 auto;
         }
         
         .movie-card {
@@ -46,12 +78,27 @@
             color: #777;
         }
         
-        .movie-name {
-            padding: 15px;
-            font-size: 18px;
+        .movie-info {
+            padding: 10px;
+        }
+        
+        .movie-title {
+            font-size: 16px;
             font-weight: bold;
-            text-align: center;
             color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .movie-year {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .movie-rating {
+            color: orange;
+            font-weight: bold;
+            font-size: 14px;
         }
         
         .no-movies {
@@ -63,7 +110,23 @@
     </style>
 </head>
 <body>
-    <h1>Список фильмов</h1>
+    <h1>Каталог фильмов</h1>
+    
+    <div class="genre-filter">
+        <div class="genres-container">
+            <a href="{% url 'movie_list' %}" 
+               class="genre-link {% if not selected_genre %}active{% endif %}">
+               Все фильмы
+            </a>
+            
+            {% for genre in genres %}
+            <a href="{% url 'movie_list' %}?genre={{ genre.id }}" 
+               class="genre-link {% if selected_genre == genre.id|stringformat:'s' %}active{% endif %}">
+               {{ genre.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
     
     {% if movies %}
     <div class="movies-container">
@@ -77,14 +140,25 @@
                 </div>
             {% endif %}
             
-            <div class="movie-name">
-                {{ movie.title }}
+            <div class="movie-info">
+                <div class="movie-title">{{ movie.title }}</div>
+                <div class="movie-year">{{ movie.year }} год</div>
+                
+                {% if movie.rating %}
+                <div class="movie-rating">★ {{ movie.rating }}</div>
+                {% endif %}
             </div>
         </a>
         {% endfor %}
     </div>
     {% else %}
-    <div class="no-movies">Фильмов пока нет</div>
+    <div class="no-movies">
+        {% if selected_genre %}
+            Фильмов в этом жанре нет
+        {% else %}
+            Фильмов пока нет
+        {% endif %}
+    </div>
     {% endif %}
 </body>
 </html>

@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>{{ movie.title }} - Детали</title>
+    <title>{{ movie.title }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             margin: 20px;
-            background: #f5f5f5;
+            background: white;
         }
         
         .container {
-            max-width: 800px;
+            max-width: 1000px;
             margin: 0 auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
         
         .back-link {
@@ -23,102 +19,254 @@
             margin-bottom: 20px;
             color: #333;
             text-decoration: none;
-            padding: 8px 15px;
+            padding: 6px 12px;
             background: #eee;
-            border-radius: 5px;
-        }
-        
-        .back-link:hover {
-            background: #ddd;
+            border: 1px solid #ddd;
+            border-radius: 3px;
         }
         
         .movie-header {
             display: flex;
             gap: 30px;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             align-items: flex-start;
         }
         
-        .movie-poster-container {
-            width: 300px;
+        .poster-container {
+            width: 350px;
+            flex-shrink: 0;
         }
         
         .movie-poster {
             width: 100%;
-            height: auto;
-            border-radius: 5px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            height: 500px;
+            object-fit: cover;
         }
         
         .no-poster {
             width: 100%;
-            height: 450px;
-            background: #eee;
+            height: 500px;
+            background: #f0f0f0;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #777;
-            border-radius: 5px;
+            font-size: 16px;
         }
         
-        .movie-info {
+        .movie-content {
             flex: 1;
         }
         
         h1 {
-            margin: 0 0 10px 0;
+            margin: 0 0 15px 0;
             color: #333;
+            font-size: 28px;
         }
         
-        .movie-meta {
+        .movie-info {
             color: #666;
             margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #eee;
         }
         
-        .movie-description {
-            line-height: 1.6;
+        .info-item {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        
+        .description {
             color: #444;
-            font-size: 16px;
-            white-space: pre-line;
+            line-height: 1.6;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+        
+        .section {
+            margin: 25px 0;
+            padding: 15px;
+            border: 1px solid #eee;
+        }
+        
+        .section-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .items-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .item-card {
+            padding: 8px 12px;
+            background: #f5f5f5;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        
+        .person-card {
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 3px;
+            text-decoration: none;
+            color: inherit;
+            width: 120px;
+            text-align: center;
+        }
+        
+        .person-photo {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 3px;
+            margin-bottom: 8px;
+        }
+        
+        .no-photo {
+            width: 100px;
+            height: 100px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            border-radius: 3px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .review {
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #eee;
+            background: #fafafa;
+        }
+        
+        .review-author {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .review-rating {
+            color: orange;
+            margin-bottom: 8px;
+        }
+        
+        .no-data {
+            color: #777;
+            font-style: italic;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="{% url 'movie_list' %}" class="back-link">← Назад к списку</a>
+        <a href="{% url 'movie_list' %}" class="back-link">← Назад</a>
         
         <div class="movie-header">
-            <div class="movie-poster-container">
+            <div class="poster-container">
                 {% if movie.poster_url %}
                     <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" class="movie-poster">
-                {% elif movie.poster %}
-                    <img src="{{ movie.poster.url }}" alt="{{ movie.title }}" class="movie-poster">
                 {% else %}
-                    <div class="no-poster">
-                        Постер отсутствует
-                    </div>
+                    <div class="no-poster">Постер отсутствует</div>
                 {% endif %}
             </div>
             
-            <div class="movie-info">
+            <div class="movie-content">
                 <h1>{{ movie.title }}</h1>
                 
-                <div class="movie-meta">
-                    <strong>Год выхода:</strong> {{ movie.year }}
+                <div class="movie-info">
+                    <div class="info-item">Год: {{ movie.year }}</div>
+                    
+                    {% if movie.duration %}
+                    <div class="info-item">Длительность: {{ movie.duration }} мин</div>
+                    {% endif %}
+                    
+                    {% if movie.country %}
+                    <div class="info-item">Страна: {{ movie.country }}</div>
+                    {% endif %}
+                    
+                    {% if movie.rating %}
+                    <div class="info-item">Рейтинг: ★ {{ movie.rating }}</div>
+                    {% endif %}
                 </div>
                 
                 {% if movie.description %}
-                <div class="movie-description">
+                <div class="description">
                     {{ movie.description }}
                 </div>
                 {% endif %}
             </div>
         </div>
         
-        <div style="color: #999; font-size: 14px;">
-            ID фильма: {{ movie.id }}
+        <div class="section">
+            <div class="section-title">Жанры</div>
+            {% if genres %}
+            <div class="items-grid">
+                {% for genre in genres %}
+                <div class="item-card">{{ genre.name }}</div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-data">Нет жанров</div>
+            {% endif %}
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Актеры</div>
+            {% if actors %}
+            <div class="items-grid">
+                {% for actor in actors %}
+                <a href="{% url 'actor_detail' actor.id %}" class="person-card">
+                    {% if actor.photo_url %}
+                    <img src="{{ actor.photo_url }}" alt="{{ actor.name }}" class="person-photo">
+                    {% else %}
+                    <div class="no-photo">Нет фото</div>
+                    {% endif %}
+                    <div>{{ actor.name }}</div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-data">Нет актеров</div>
+            {% endif %}
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Режиссеры</div>
+            {% if directors %}
+            <div class="items-grid">
+                {% for director in directors %}
+                <a href="{% url 'director_detail' director.id %}" class="person-card">
+                    {% if director.photo_url %}
+                    <img src="{{ director.photo_url }}" alt="{{ director.name }}" class="person-photo">
+                    {% else %}
+                    <div class="no-photo">Нет фото</div>
+                    {% endif %}
+                    <div>{{ director.name }}</div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-data">Нет режиссеров</div>
+            {% endif %}
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Отзывы</div>
+            {% if reviews %}
+                {% for review in reviews %}
+                <div class="review">
+                    <div class="review-author">{{ review.author_name }}</div>
+                    <div class="review-rating">Оценка: {{ review.rating }}/5</div>
+                    <div>{{ review.text }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="no-data">Нет отзывов</div>
+            {% endif %}
         </div>
     </div>
 </body>
